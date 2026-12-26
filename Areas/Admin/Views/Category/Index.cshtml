@@ -1,0 +1,75 @@
+﻿@model List<CategoryDTO>
+
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<div class="admin-page-heading">
+    <div>
+        <h1>Categories</h1>
+        <p class="text-muted">Manage your product categories.</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Add category
+    </a>
+</div>
+
+<div class="admin-panel table-responsive">
+    <table class="table align-middle admin-table mb-0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Category name</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model == null || !Model.Any())
+            {
+                <tr>
+                    <td colspan="3"
+                        class="text-center text-muted py-4">
+                        No categories found.
+                    </td>
+                </tr>
+            }
+            else
+            {
+                foreach (var category in Model)
+                {
+                    <tr>
+                        <td>#@category.Id</td>
+
+                        <td class="fw-semibold">
+                            @category.CategoryName
+                        </td>
+
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Edit"
+                               asp-route-id="@category.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
+
+                            <form asp-action="Delete"
+                                  asp-route-id="@category.Id"
+                                  method="post"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Delete this category?')">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

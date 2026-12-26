@@ -1,0 +1,361 @@
+﻿
+.account-page {
+    background: #f7f8fc;
+    min-height: 100vh;
+    padding: 40px 20px 70px;
+    color: #252b42;
+}
+
+.account-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Welcome */
+.account-welcome {
+    background: linear-gradient(120deg, #283c86, #536dfe);
+    border-radius: 16px;
+    padding: 35px 40px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.welcome-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    opacity: .8;
+}
+
+.account-welcome h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.account-welcome p {
+    margin: 0;
+    opacity: .85;
+}
+
+.welcome-icon {
+    font-size: 75px;
+    opacity: .25;
+}
+
+/* Layout */
+.account-layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+/* Sidebar */
+.account-sidebar {
+    background: white;
+    border-radius: 14px;
+    padding: 25px 18px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.035);
+}
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 5px 23px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.profile-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e9edff;
+    color: #4258cf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.sidebar-profile h6 {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.sidebar-profile span {
+    font-size: 11px;
+    color: #9297a8;
+    overflow-wrap: anywhere;
+}
+
+.menu-heading {
+    display: block;
+    font-size: 11px;
+    color: #a0a4b3;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 20px 10px 10px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 13px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #62697c;
+    font-size: 14px;
+    transition: .2s;
+}
+
+    .menu-item i {
+        font-size: 18px;
+    }
+
+    .menu-item:hover,
+    .menu-item.active {
+        background: #eef0ff;
+        color: #4258cf;
+    }
+
+/* Main sections */
+.account-main {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    min-width: 0;
+}
+
+.account-section {
+    background: white;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.035);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+    .section-heading h3 {
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .section-heading p {
+        color: #9297a8;
+        font-size: 13px;
+        margin: 0;
+    }
+
+.section-icon {
+    font-size: 27px;
+    color: #536dfe;
+}
+
+/* Quick actions */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.quick-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 16px;
+    border: 1px solid #eee;
+    border-radius: 11px;
+    text-decoration: none;
+    color: inherit;
+    transition: .2s;
+    min-width: 0;
+}
+
+    .quick-card:hover {
+        border-color: #536dfe;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(83,109,254,.1);
+    }
+
+.quick-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 21px;
+}
+
+.orders-icon {
+    background: #eef0ff;
+    color: #536dfe;
+}
+
+.shopping-icon {
+    background: #e7f8f0;
+    color: #24a36a;
+}
+
+.quick-card h5 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.quick-card p {
+    font-size: 12px;
+    color: #9297a8;
+    margin: 0;
+}
+
+.quick-arrow {
+    margin-left: auto;
+    color: #a0a4b3;
+}
+
+/* Form */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px;
+}
+
+.form-field {
+    min-width: 0;
+}
+
+    .form-field.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .form-field .form-control {
+        border: 1px solid #e2e5ed;
+        border-radius: 8px;
+        padding: 11px 13px;
+        font-size: 13px;
+        box-shadow: none;
+    }
+
+        .form-field .form-control:focus {
+            border-color: #536dfe;
+            box-shadow: 0 0 0 3px rgba(83,109,254,.1);
+        }
+
+        .form-field .form-control[readonly] {
+            background: #f5f6fa;
+            color: #9297a8;
+        }
+
+    .form-field small {
+        display: block;
+        margin-top: 6px;
+        color: #9297a8;
+        font-size: 11px;
+    }
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.save-button {
+    border: none;
+    border-radius: 8px;
+    background: #536dfe;
+    color: white;
+    padding: 11px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+    .save-button:hover {
+        background: #3e53d3;
+    }
+
+    .save-button i {
+        margin-right: 6px;
+    }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .account-page {
+        padding: 25px 12px 45px;
+    }
+
+    .account-welcome {
+        padding: 25px;
+    }
+
+        .account-welcome h1 {
+            font-size: 24px;
+        }
+
+    .welcome-icon {
+        font-size: 48px;
+    }
+
+    .account-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .account-section {
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-field.full-width {
+        grid-column: auto;
+    }
+
+    .account-welcome h1 {
+        font-size: 20px;
+    }
+
+    .welcome-icon {
+        font-size: 38px;
+    }
+
+    .form-actions .save-button {
+        width: 100%;
+    }
+}

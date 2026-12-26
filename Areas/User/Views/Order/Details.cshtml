@@ -1,0 +1,154 @@
+﻿@model Ecom.Models.DTOs.OrderDTO
+
+@{
+    ViewData["Title"] = "Order Details";
+    ViewData["UseHomeHeader"] = true;
+}
+
+<div class="container py-5" style="max-width: 1000px;">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">Order Details</h1>
+            <p class="text-muted">Order #@Model.Id</p>
+        </div>
+
+        <a 
+           asp-controller="Order"
+           asp-action="Index"
+           class="btn btn-outline-primary me-2">
+            My Orders
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <h5>Shipping Information</h5>
+
+                    <p class="mb-1">
+                        <strong>Receiver:</strong>
+                        @Model.ReceiverName
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Phone:</strong>
+                        @Model.MobileNumber
+                    </p>
+
+                    <p>
+                        <strong>Address:</strong>
+                        @Model.ShippingAddress
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <h5>Order Information</h5>
+
+                    <p class="mb-1">
+                        <strong>Order Date:</strong>
+                        @Model.OrderDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Payment:</strong>
+                        @Model.PaymentMethod
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Status:</strong>
+                        <span class="badge bg-secondary">
+                            @Model.OrderStatus
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <h5 class="mb-3">Ordered Products</h5>
+
+            @foreach (var item in Model.OrderDetails)
+            {
+                <div class="d-flex align-items-center justify-content-between border-bottom py-3">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        @if (!string.IsNullOrWhiteSpace(item.Image))
+                        {
+                            <img src="@item.Image"
+                                 alt="@item.ProductName"
+                                 style="width:70px;height:70px;object-fit:cover;border-radius:8px;" />
+                        }
+
+                        <div>
+                            <strong>@item.ProductName</strong>
+
+                            <div class="text-muted small">
+                                @item.UnitPrice.ToString("N2") $
+                                × @item.Quantity
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <strong>
+                        @item.SubTotal.ToString("N2") $
+                    </strong>
+
+                </div>
+            }
+
+            <div class="d-flex justify-content-between mt-4">
+                <h5>Total Amount</h5>
+
+                <h4 class="text-primary fw-bold">
+                    @Model.TotalAmount.ToString("N2") $
+                </h4>
+            </div>
+
+        </div>
+    </div>
+
+    @if (Model.OrderStatus == OrderStatus.Pending)
+    {
+        <form 
+            asp-area="User"
+            asp-controller="Order"
+              asp-action="Cancel"
+              asp-route-id="@Model.Id"
+              method="post"
+              class="mt-4"
+              onsubmit="return confirm('Are you sure you want to cancel this order?');">
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit"
+                    class="btn btn-danger">
+                Cancel Order
+            </button>
+
+        </form>
+    }
+
+</div>

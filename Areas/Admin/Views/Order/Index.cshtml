@@ -1,0 +1,192 @@
+﻿```cshtml
+@model List<OrderDTO>
+
+@{
+    ViewData["Title"] = "Manage Orders";
+
+    var selectedStatus = ViewBag.SelectedStatus as OrderStatus?;
+    var search = ViewBag.Search as string;
+
+    var statuses = Enum.GetValues<OrderStatus>();
+}
+
+<div class="admin-page-heading">
+    <div>
+        <h1>Orders</h1>
+        <p class="text-muted">
+            Manage, search and track customer orders.
+        </p>
+    </div>
+</div>
+
+@* Notifications *@
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Success"]
+        <button type="button" class="btn-close"
+                data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["Error"]
+        <button type="button" class="btn-close"
+                data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@* Search, filter *@
+<div class="admin-panel p-3 mb-4">
+    <form asp-area="Admin"
+          asp-controller="Order"
+          asp-action="Index"
+          method="get">
+
+        <div class="row g-3 align-items-end">
+
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">
+                    Search orders
+                </label>
+
+                <input type="text"
+                       name="search"
+                       value="@search"
+                       class="form-control"
+                       placeholder="Search by order ID or receiver name..." />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">
+                    Order status
+                </label>
+
+                <select name="status" class="form-select">
+                    <option value="">All statuses</option>
+
+                    @foreach (var status in statuses)
+                    {
+                        <option value="@(status)"
+                                selected="@(selectedStatus == status)">
+                            @status
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit"
+                        class="btn btn-primary flex-grow-1">
+                    <i class="bi bi-search"></i>
+                    Filter
+                </button>
+
+                <a asp-area="Admin"
+                   asp-controller="Order"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Reset
+                </a>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+@* Orders Table *@
+<div class="admin-panel table-responsive">
+
+    <table class="table table-hover align-middle admin-table mb-0">
+
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Receiver</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @if (Model == null || !Model.Any())
+            {
+                <tr>
+                    <td colspan="6"
+                        class="text-center text-muted py-5">
+                        <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                        No orders found.
+                    </td>
+                </tr>
+            }
+            else
+            {
+                foreach (var order in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">
+                            @order.Id
+                        </td>
+
+                        <td>
+                            @order.ReceiverName
+                        </td>
+
+                        <td>
+                            @order.OrderDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                        </td>
+
+                        <td class="fw-semibold">
+                            @order.TotalAmount.ToString("N2")$
+                        </td>
+
+                        <td>
+                            <span class="status-pill">
+                                @order.OrderStatus
+                            </span>
+                        </td>
+
+                        <td class="text-end">
+                            <div class="d-flex justify-content-end gap-2">
+
+                                <a asp-area="Admin"
+                                   asp-controller="Order"
+                                   asp-action="Details"
+                                   asp-route-id="@order.Id"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i>
+                                    Details
+                                </a>
+
+                                <form asp-area="Admin"
+                                      asp-controller="Order"
+                                      asp-action="Delete"
+                                      asp-route-id="@order.Id"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to delete order #@order.Id?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+
+        </tbody>
+    </table>
+</div>
+```

@@ -1,0 +1,340 @@
+﻿@model Ecom.Models.DTOs.ProductDTO
+
+@{
+    ViewData["Title"] = Model.Name;
+    ViewData["UseHomeHeader"] = true;
+}
+
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/home.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/productDetails.css"
+          asp-append-version="true" />
+}
+
+<div class="ecom-home">
+
+    <!-- Header -->
+    <header class="ecom-header">
+        <div class="ecom-header__inner">
+
+            <a class="ecom-logo"
+               asp-controller="Home"
+               asp-action="Index">
+                <span class="ecom-logo__text">
+                    ECOM
+                    <small>YOUR TECH STORE</small>
+                </span>
+            </a>
+
+            <form class="ecom-search"
+                  asp-controller="Home"
+                  asp-action="Index"
+                  method="get">
+
+                <input type="search"
+                       name="Keyword"
+                       placeholder="Search for items..." />
+
+                <button type="submit">⌕</button>
+            </form>
+
+            <nav class="ecom-actions">
+
+                <a class="ecom-action"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Home
+                </a>
+
+                <a class="ecom-action"
+                   asp-controller="Cart"
+                   asp-action="Index">
+                    <span class="ecom-action-icon">🛒</span>
+                    Cart
+                </a>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="ecom-login"
+                       asp-area="Identity"
+                       asp-page="/Account/Manage/Index">
+                        @User.Identity.Name
+                    </a>
+                }
+                else
+                {
+                    <div class="ecom-auth">
+                        <a class="ecom-register"
+                           asp-area="Identity"
+                           asp-page="/Account/Register">
+                            Register
+                        </a>
+
+                        <a class="ecom-login"
+                           asp-area="Identity"
+                           asp-page="/Account/Login">
+                            Login
+                        </a>
+                    </div>
+                }
+
+            </nav>
+        </div>
+    </header>
+
+    <main class="product-details">
+
+        <!-- Breadcrumb -->
+        <div class="product-breadcrumb">
+            <a asp-controller="Home"
+               asp-action="Index">
+                Home
+            </a>
+
+            <span>/</span>
+
+            <span>@Model.Category</span>
+
+            <span>/</span>
+
+            <strong>@Model.Name</strong>
+        </div>
+
+        <!-- Notification -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="product-alert product-alert--success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="product-alert product-alert--error">
+                @TempData["Error"]
+            </div>
+        }
+
+        <section class="product-details__content">
+
+            <!-- Product Image -->
+            <div class="product-gallery">
+
+                <div class="product-gallery__main">
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Image))
+                    {
+                        <img src="@Model.Image"
+                             alt="@Model.Name" />
+                    }
+                    else
+                    {
+                        <div class="product-image-placeholder">
+                            No Image Available
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+            <!-- Product Information -->
+            <div class="product-information">
+
+                <span class="product-information__brand">
+                    @Model.Brand
+                </span>
+
+                <h1>@Model.Name</h1>
+
+                <div class="product-information__category">
+                    Category:
+                    <strong>@Model.Category</strong>
+                </div>
+                <div class="product-description">
+                    <h4>Product Description</h4>
+
+                    <p>
+                        @(Model.Description ?? "No description available.")
+                    </p>
+                </div>
+                <div class="product-information__price">
+                    @Model.Price.ToString("N2") $
+                </div>
+
+                <div class="product-information__divider"></div>
+
+                <!-- Stock -->
+                @if (Model.StockQuantity > 0)
+                {
+                    <div class="product-stock product-stock--available">
+                        <span></span>
+                        In Stock (@Model.StockQuantity available)
+                    </div>
+                }
+                else
+                {
+                    <div class="product-stock product-stock--unavailable">
+                        <span></span>
+                        Out of Stock
+                    </div>
+                }
+
+                <p class="product-information__description">
+                    Discover @Model.Name from @Model.Brand.
+                    Check product availability and add it to your
+                    shopping cart.
+                </p>
+
+                <!-- Add To Cart -->
+                @if (Model.StockQuantity > 0)
+                {
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form asp-controller="Cart"
+                              asp-action="Add"
+                              method="post"
+                              class="product-add-form">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="ProductId"
+                                   value="@Model.Id" />
+
+                            <div class="product-quantity">
+
+                                <label for="quantity">
+                                    Quantity
+                                </label>
+
+                                <input type="number"
+                                       id="quantity"
+                                       name="Quantity"
+                                       value="1"
+                                       min="1"
+                                       max="@Model.StockQuantity"
+                                       required />
+
+                            </div>
+
+                            <button type="submit"
+                                    class="product-add-button">
+                                Add To Cart
+                                <span>→</span>
+                            </button>
+
+                        </form>
+                    }
+                    else
+                    {
+                        <button type="button"
+                                class="product-add-button"
+                                data-bs-toggle="modal"
+                                data-bs-target="#loginRequiredModal">
+                            Add To Cart
+                            <span>→</span>
+                        </button>
+                    }
+                }
+
+            </div>
+
+        </section>
+
+        <!-- Product Details -->
+        <section class="product-description">
+
+            <h2>Product Information</h2>
+
+            <div class="product-description__item">
+                <span>Product Name</span>
+                <strong>@Model.Name</strong>
+            </div>
+
+            <div class="product-description__item">
+                <span>Brand</span>
+                <strong>@Model.Brand</strong>
+            </div>
+
+            <div class="product-description__item">
+                <span>Category</span>
+                <strong>@Model.Category</strong>
+            </div>
+
+            <div class="product-description__item">
+                <span>Price</span>
+                <strong>@Model.Price.ToString("N2") $</strong>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="ecom-footer">
+        <span>© @DateTime.Now.Year Ecom. All rights reserved.</span>
+        <span>Technology for everyone.</span>
+    </footer>
+
+</div>
+
+<!-- Login Required Modal -->
+<div class="modal fade"
+     id="loginRequiredModal"
+     tabindex="-1"
+     aria-labelledby="loginRequiredTitle"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title"
+                    id="loginRequiredTitle">
+                    Login Required
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                You need to login before adding products
+                to your shopping cart.
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <a class="btn btn-danger"
+                   asp-area="Identity"
+                   asp-page="/Account/Login"
+                   asp-route-returnUrl="@Url.Action("Details", "Product", new { id = Model.Id })">
+                    Login
+                </a>
+
+                <a class="btn btn-outline-danger"
+                   asp-area="Identity"
+                   asp-page="/Account/Register">
+                    Register
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,141 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>@ViewData["Title"] - Ecom Admin</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <aside class="admin-sidebar">
+
+            <a class="admin-logo"
+               asp-area="Admin"
+               asp-controller="Admin"
+               asp-action="Index">
+                ECOM<span>ADMIN</span>
+            </a>
+
+            <div class="sidebar-caption">
+                MANAGEMENT
+            </div>
+
+            <nav class="admin-nav">
+
+                <a asp-area="Admin"
+                   asp-controller="Admin"
+                   asp-action="Index">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="Product"
+                   asp-action="Index">
+                    <span>▦</span> Products
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="Category"
+                   asp-action="Index">
+                    <span>▤</span> Categories
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="Brand"
+                   asp-action="Index">
+                    <span>◇</span> Brands
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="Order"
+                   asp-action="Index">
+                    <span>▣</span> Orders
+                </a>
+
+                <a asp-area="Admin"
+                   asp-controller="Stock"
+                   asp-action="Index">
+                    <span>▥</span> Inventory
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="admin-content">
+
+            <header class="admin-topbar">
+
+                <span class="fw-semibold">
+                    Administration
+                </span>
+
+                <span class="text-muted">
+                    @User.Identity?.Name
+                </span>
+
+            </header>
+
+            <div class="container-fluid admin-main">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show"
+                         role="alert">
+
+                        @TempData["Success"]
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert">
+                        </button>
+
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show"
+                         role="alert">
+
+                        @TempData["Error"]
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert">
+                        </button>
+
+                    </div>
+                }
+
+                @RenderBody()
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    @await RenderSectionAsync("Styles", required: false)
+
+</body>
+</html>

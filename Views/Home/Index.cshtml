@@ -1,0 +1,631 @@
+﻿@model Ecom.Models.DTOs.HomeDisplayDTO
+@using Ecom.Enums
+
+@{
+    ViewData["Title"] = "Trang chủ";
+    ViewData["UseHomeHeader"] = true;
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/home.css"
+          asp-append-version="true" />
+}
+
+<div class="ecom-home">
+
+    <!-- HEADER -->
+    <header class="ecom-header">
+
+        <div class="ecom-header__inner">
+
+            <a class="ecom-logo"
+               asp-controller="Home"
+               asp-action="Index">
+
+                <span class="ecom-logo__text">
+                    ECOM
+                    <small>YOUR TECH STORE</small>
+                </span>
+
+            </a>
+
+            <!-- SEARCH -->
+            <form class="ecom-search"
+                  asp-controller="Home"
+                  asp-action="Index"
+                  method="get">
+
+                <input type="search"
+                       name="Keyword"
+                       value="@Model.Search.Keyword"
+                       placeholder="Search for products..."
+                       aria-label="Search products" />
+
+                <button type="submit"
+                        aria-label="Search">
+                    ⌕
+                </button>
+
+            </form>
+
+            <!-- NAVIGATION -->
+            <nav class="ecom-actions">
+
+                <!-- CATEGORY DROPDOWN -->
+                <details class="ecom-dropdown">
+
+                    <summary>
+                        <span class="ecom-action-icon">☷</span>
+                        <span>Category</span>
+                    </summary>
+
+                    <div class="ecom-dropdown__menu">
+
+                        @foreach (var category in Model.Categories)
+                        {
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               asp-route-CategoryId="@category.Id">
+
+                                @category.CategoryName
+
+                            </a>
+                        }
+
+                    </div>
+
+                </details>
+
+                <!-- BRAND DROPDOWN -->
+                <details class="ecom-dropdown">
+
+                    <summary>
+                        <span class="ecom-action-icon">▦</span>
+                        <span>Brand</span>
+                    </summary>
+
+                    <div class="ecom-dropdown__menu">
+
+                        @foreach (var brand in Model.Brands)
+                        {
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               asp-route-BrandId="@brand.Id">
+
+                                @brand.BrandName
+
+                            </a>
+                        }
+
+                    </div>
+
+                </details>
+
+                <a class="ecom-action"
+                asp-area="User"
+                   asp-controller="Order"
+                   asp-action="Index">
+
+                    <span class="ecom-action-icon">▤</span>
+                    <span>Order</span>
+
+                </a>
+
+                <a class="ecom-action ecom-action--cart"
+                   asp-controller="Cart"
+                   asp-action="Index">
+
+                    <span class="ecom-action-icon">🛒</span>
+                    <span>Cart</span>
+
+                </a>
+
+                <!-- AUTHENTICATION -->
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="ecom-account">
+
+                        <a class="ecom-login"
+                           asp-area="User"
+                           asp-controller="Account"
+                           asp-action="Index">
+
+                            <span>@User.Identity.Name</span>
+
+                        </a>
+
+                        <form asp-area="Identity"
+                              asp-page="/Account/Logout"
+                              asp-route-returnUrl="@Url.Action("Index", "Home")"
+                              method="post">
+
+                            <button class="ecom-logout"
+                                    type="submit">
+                                Log Out
+                            </button>
+
+                        </form>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="ecom-auth">
+
+                        <a class="ecom-register"
+                           asp-area="Identity"
+                           asp-page="/Account/Register">
+                            Register
+                        </a>
+
+                        <a class="ecom-login"
+                           asp-area="Identity"
+                           asp-page="/Account/Login">
+                            Login
+                        </a>
+
+                    </div>
+                }
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="ecom-main">
+
+        <!-- HERO -->
+        <section class="ecom-hero">
+
+            <div>
+
+                <span class="ecom-eyebrow">
+                    WELCOME TO ECOM
+                </span>
+
+                <h1>
+                    Elon Musk<br />
+                    Super Technology
+                </h1>
+
+                <p>
+                    Buy now or die tomorrow
+                </p>
+
+                <a class="ecom-primary-button"
+                   href="#products">
+
+                    Explore Products
+                    <span>→</span>
+
+                </a>
+
+            </div>
+
+            <div class="ecom-hero__decoration"
+                 aria-hidden="true">
+
+                <span class="ecom-hero__circle"></span>
+                <span class="ecom-hero__device">E</span>
+
+            </div>
+
+        </section>
+
+        <!-- CATEGORIES -->
+        @if (Model.Categories.Any())
+        {
+            <section class="ecom-section">
+
+                <div class="ecom-section__heading">
+
+                    <div>
+                        <span class="ecom-eyebrow">
+                            BROWSE BY CATEGORY
+                        </span>
+
+                        <h2>Popular Categories</h2>
+                    </div>
+
+                </div>
+
+                <div class="ecom-category-list">
+
+                    @foreach (var category in Model.Categories)
+                    {
+                        <a class="ecom-category-chip"
+                           asp-controller="Home"
+                           asp-action="Index"
+                           asp-route-CategoryId="@category.Id">
+
+                            <span class="ecom-category-chip__icon">
+                                ◇
+                            </span>
+
+                            <span>
+                                @category.CategoryName
+                            </span>
+
+                        </a>
+                    }
+
+                </div>
+
+            </section>
+        }
+
+        <!-- BRANDS -->
+        @if (Model.Brands.Any())
+        {
+            <section class="ecom-section ecom-brand-section">
+
+                <div class="ecom-section__heading">
+
+                    <div>
+                        <span class="ecom-eyebrow">
+                            OUR BRANDS
+                        </span>
+
+                        <h2>Popular Brands</h2>
+                    </div>
+
+                </div>
+
+                <div class="ecom-brand-list">
+
+                    @foreach (var brand in Model.Brands)
+                    {
+                        <a class="ecom-brand-item"
+                           asp-controller="Home"
+                           asp-action="Index"
+                           asp-route-BrandId="@brand.Id">
+
+                            @if (!string.IsNullOrWhiteSpace(brand.Logo))
+                            {
+                                <img src="@brand.Logo"
+                                     alt="@brand.BrandName"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <span>@brand.BrandName</span>
+                            }
+
+                        </a>
+                    }
+
+                </div>
+
+            </section>
+        }
+
+        <!-- PRODUCT LIST -->
+        <section class="ecom-section"
+                 id="products">
+
+            <div class="ecom-section__heading">
+
+                <div>
+
+                    <span class="ecom-eyebrow">
+                        HANDPICKED FOR YOU
+                    </span>
+
+                    <h2>Explore Products</h2>
+
+                    <p>
+                        @Model.Pagination.TotalItems products found
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FILTER -->
+            <form asp-controller="Home"
+                  asp-action="Index"
+                  method="get"
+                  class="ecom-filter">
+
+                <div class="ecom-filter__field">
+
+                    <label for="keyword">
+                        Keyword
+                    </label>
+
+                    <input type="search"
+                           id="keyword"
+                           name="Keyword"
+                           value="@Model.Search.Keyword"
+                           placeholder="Product name..." />
+
+                </div>
+
+                <div class="ecom-filter__field">
+
+                    <label for="categoryId">
+                        Category
+                    </label>
+
+                    <select id="categoryId"
+                            name="CategoryId">
+
+                        <option value="">All Categories</option>
+
+                        @foreach (var category in Model.Categories)
+                        {
+                            <option value="@category.Id"
+                                    selected="@(Model.Search.CategoryId == category.Id)">
+                                @category.CategoryName
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="ecom-filter__field">
+
+                    <label for="brandId">
+                        Brand
+                    </label>
+
+                    <select id="brandId"
+                            name="BrandId">
+
+                        <option value="">All Brands</option>
+
+                        @foreach (var brand in Model.Brands)
+                        {
+                            <option value="@brand.Id"
+                                    selected="@(Model.Search.BrandId == brand.Id)">
+                                @brand.BrandName
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="ecom-filter__field">
+
+                    <label for="minPrice">
+                        Min Price
+                    </label>
+
+                    <input type="number"
+                           id="minPrice"
+                           name="MinPrice"
+                           min="0"
+                           step="0.01"
+                           value="@Model.Search.MinPrice"
+                           placeholder="Minimum" />
+
+                </div>
+
+                <div class="ecom-filter__field">
+
+                    <label for="maxPrice">
+                        Max Price
+                    </label>
+
+                    <input type="number"
+                           id="maxPrice"
+                           name="MaxPrice"
+                           min="0"
+                           step="0.01"
+                           value="@Model.Search.MaxPrice"
+                           placeholder="Maximum" />
+
+                </div>
+
+                <div class="ecom-filter__field">
+
+                    <label for="sortBy">
+                        Sort By
+                    </label>
+
+                    <select id="sortBy"
+                            name="SortBy">
+
+                        <option value="">Default</option>
+
+                        <option value="1"
+                                selected="@(Model.Search.SortBy == SortBy.PriceAscend)">
+                            Price: Low to High
+                        </option>
+
+                        <option value="2"
+                                selected="@(Model.Search.SortBy == SortBy.PriceDescend)">
+                            Price: High to Low
+                        </option>
+
+                        <option value="3"
+                                selected="@(Model.Search.SortBy == SortBy.NameAscend)">
+                            Name: A - Z
+                        </option>
+
+                        <option value="4"
+                                selected="@(Model.Search.SortBy == SortBy.NameDescend)">
+                            Name: Z - A
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="ecom-filter__actions">
+
+                    <button type="submit"
+                            class="ecom-filter__submit">
+                        Apply Filters
+                    </button>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="ecom-filter__reset">
+                        Reset
+                    </a>
+
+                </div>
+
+            </form>
+
+            <!-- VALIDATION -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="ecom-filter-error">
+                    @foreach (var error in ViewData.ModelState.Values
+                        .SelectMany(x => x.Errors))
+                    {
+                        <p>@error.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            <!-- PRODUCTS -->
+            @if (Model.Products.Any())
+            {
+                <div class="ecom-product-grid">
+
+                    @foreach (var product in Model.Products)
+                    {
+                        <article class="ecom-product-card">
+
+                            <a class="ecom-product-card__image"
+                               asp-controller="Product"
+                               asp-action="Details"
+                               asp-route-id="@product.Id">
+
+                                @if (!string.IsNullOrWhiteSpace(product.Image))
+                                {
+                                    <img src="@product.Image"
+                                         alt="@product.Name"
+                                         loading="lazy" />
+                                }
+                                else
+                                {
+                                    <span class="ecom-product-placeholder">
+                                        No Image
+                                    </span>
+                                }
+
+                            </a>
+
+                            <div class="ecom-product-card__body">
+
+                                <span class="ecom-product-brand">
+                                    @product.BrandName
+                                </span>
+
+                                <h3>
+
+                                    <a asp-controller="Product"
+                                       asp-action="Details"
+                                       asp-route-id="@product.Id">
+                                        @product.Name
+                                    </a>
+
+                                </h3>
+
+                                <div class="ecom-product-card__bottom">
+
+                                    <strong>
+                                        @product.Price.ToString("N2") $
+                                    </strong>
+
+                                    <a asp-controller="Product"
+                                       asp-action="Details"
+                                       asp-route-id="@product.Id">
+
+                                        More Info →
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+                    }
+
+                </div>
+
+                <!-- PAGINATION -->
+                @if (Model.Pagination.TotalPages > 1)
+                {
+                    <div class="ecom-pagination">
+
+                        @if (Model.Pagination.CurrentPage > 1)
+                        {
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               asp-route-page="@(Model.Pagination.CurrentPage - 1)"
+                               asp-route-Keyword="@Model.Search.Keyword"
+                               asp-route-CategoryId="@Model.Search.CategoryId"
+                               asp-route-BrandId="@Model.Search.BrandId"
+                               asp-route-MinPrice="@Model.Search.MinPrice"
+                               asp-route-MaxPrice="@Model.Search.MaxPrice"
+                               asp-route-SortBy="@Model.Search.SortBy">
+                                ← Previous
+                            </a>
+                        }
+
+                        <span>
+                            Page @Model.Pagination.CurrentPage
+                            of @Model.Pagination.TotalPages
+                        </span>
+
+                        @if (Model.Pagination.CurrentPage <
+                            Model.Pagination.TotalPages)
+                        {
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               asp-route-page="@(Model.Pagination.CurrentPage + 1)"
+                               asp-route-Keyword="@Model.Search.Keyword"
+                               asp-route-CategoryId="@Model.Search.CategoryId"
+                               asp-route-BrandId="@Model.Search.BrandId"
+                               asp-route-MinPrice="@Model.Search.MinPrice"
+                               asp-route-MaxPrice="@Model.Search.MaxPrice"
+                               asp-route-SortBy="@Model.Search.SortBy">
+                                Next →
+                            </a>
+                        }
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="ecom-empty">
+
+                    <span>◇</span>
+
+                    <h3>No Products Found</h3>
+
+                    <p>
+                        Try changing your search or filter conditions.
+                    </p>
+
+                </div>
+            }
+
+        </section>
+
+    </main>
+
+    <footer class="ecom-footer">
+
+        <span>
+            © @DateTime.Now.Year Ecom. All rights reserved.
+        </span>
+
+        <span>
+            Technology for everyone.
+        </span>
+
+    </footer>
+
+</div>

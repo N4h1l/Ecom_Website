@@ -1,0 +1,191 @@
+﻿@model Ecom.Models.ViewModels.CheckOutViewModel
+
+@{
+    ViewData["Title"] = "Checkout";
+    ViewData["UseHomeHeader"] = true;
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/checkout.css"
+          asp-append-version="true" />
+}
+
+<div class="checkout-page">
+    <div class="checkout-container">
+
+        <div class="checkout-heading">
+            <span>YOUR ORDER</span>
+            <h1>Checkout</h1>
+            <p>Complete your information to place your order.</p>
+        </div>
+
+        <form asp-controller="Order"
+              asp-action="Checkout"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger"></div>
+
+            <div class="checkout-layout">
+
+                <!-- SHIPPING INFORMATION -->
+                <section class="checkout-information">
+
+                    <div class="checkout-card">
+                        <h2>Shipping Information</h2>
+
+                        <div class="form-group">
+                            <label asp-for="Name">Receiver Name</label>
+                            <input asp-for="Name"
+                                   class="form-control"
+                                   placeholder="Enter receiver name" />
+                            <span asp-validation-for="Name"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="MobileNumber">Phone Number</label>
+                            <input asp-for="MobileNumber"
+                                   class="form-control"
+                                   placeholder="Enter phone number" />
+                            <span asp-validation-for="MobileNumber"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Address">Shipping Address</label>
+                            <textarea asp-for="Address"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Enter your full address"></textarea>
+                            <span asp-validation-for="Address"
+                                  class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- PAYMENT -->
+                    <div class="checkout-card">
+                        <h2>Payment Method</h2>
+
+                        <div class="payment-option">
+                            <label>
+                                <input asp-for="PaymentMethodId"
+                                       type="radio"
+                                       value="@((int)PaymentMethods.COD)" />
+
+                                <span>
+                                    <strong>Cash on Delivery (COD)</strong>
+                                    <small>Pay when your order arrives.</small>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="payment-option">
+                            <label>
+                                <input asp-for="PaymentMethodId"
+                                       type="radio"
+                                       value="@((int)PaymentMethods.Online)" />
+
+                                <span>
+                                    <strong>Pay using online transactions</strong>
+                                </span>
+                            </label>
+                        </div>
+
+                        <span asp-validation-for="PaymentMethodId"
+                              class="text-danger"></span>
+                    </div>
+
+                </section>
+
+                <!-- ORDER SUMMARY -->
+                <aside class="checkout-summary">
+
+                    <h2>Order Summary</h2>
+
+                    <div class="checkout-product-list">
+
+                        @foreach (var item in Model.Cart.Items)
+                        {
+                            <div class="checkout-product">
+
+                                <div class="checkout-product-image">
+                                    @if (!string.IsNullOrWhiteSpace(item.Image))
+                                    {
+                                        <img src="@item.Image"
+                                             alt="@item.ProductName" />
+                                    }
+                                    else
+                                    {
+                                        <span>No Image</span>
+                                    }
+                                </div>
+
+                                <div class="checkout-product-info">
+                                    <strong>@item.ProductName</strong>
+                                    <small>
+                                        @item.UnitPrice.ToString("N2") $
+                                        × @item.Quantity
+                                    </small>
+                                </div>
+
+                                <strong class="checkout-subtotal">
+                                    @item.SubTotal.ToString("N2") $
+                                </strong>
+
+                            </div>
+                        }
+
+                    </div>
+
+                    <div class="checkout-summary-row">
+                        <span>Total Products</span>
+                        <span>@Model.Cart.Items.Sum(x => x.Quantity)</span>
+                    </div>
+
+                    <div class="checkout-summary-row">
+                        <span>Subtotal</span>
+                        <span>@Model.Cart.TotalPrice.ToString("N2") $</span>
+                    </div>
+
+                    <div class="checkout-summary-row">
+                        <span>Shipping Fee</span>
+                        <span>Calculated later</span>
+                    </div>
+
+                    <hr />
+
+                    <div class="checkout-total">
+                        <span>Total Amount</span>
+                        <strong>@Model.Cart.TotalPrice.ToString("N2") $</strong>
+                    </div>
+
+                    <button type="submit"
+                            class="place-order-button">
+                        Place Order →
+                    </button>
+
+                    <a asp-controller="Cart"
+                       asp-action="Index"
+                       class="back-to-cart">
+                        ← Back to Cart
+                    </a>
+
+                    <p class="checkout-note">
+                        Please verify your shipping information
+                        before placing your order.
+                    </p>
+
+                </aside>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

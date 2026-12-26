@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+
+}
+
+
+<div class="admin-page-heading">
+    <div>
+        <h1>Manage</h1>
+    </div>
+</div>
+
+<div class="row g-3">
+
+    <div class="col-md-6 col-xl-4">
+        <a class="admin-shortcut"
+           asp-controller="Product"
+           asp-action="Index">
+            <span class="shortcut-icon">▦</span>
+            <span>
+                <strong>Products</strong>
+                <small>Manage product information</small>
+            </span>
+            <span class="ms-auto">→</span>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <a class="admin-shortcut"
+           asp-controller="Category"
+           asp-action="Index">
+            <span class="shortcut-icon">▤</span>
+            <span>
+                <strong>Categories</strong>
+                <small>Organize product categories</small>
+            </span>
+            <span class="ms-auto">→</span>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <a class="admin-shortcut"
+           asp-controller="Brand"
+           asp-action="Index">
+            <span class="shortcut-icon">◇</span>
+            <span>
+                <strong>Brands</strong>
+                <small>Manage product brands</small>
+            </span>
+            <span class="ms-auto">→</span>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <a class="admin-shortcut"
+           asp-controller="Order"
+           asp-action="Index">
+            <span class="shortcut-icon">▣</span>
+            <span>
+                <strong>Orders</strong>
+                <small>Review and update orders</small>
+            </span>
+            <span class="ms-auto">→</span>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <a class="admin-shortcut"
+           asp-controller="Stock"
+           asp-action="Index">
+            <span class="shortcut-icon">▥</span>
+            <span>
+                <strong>Inventory</strong>
+                <small>Track product quantities</small>
+            </span>
+            <span class="ms-auto">→</span>
+        </a>
+    </div>
+
+</div>

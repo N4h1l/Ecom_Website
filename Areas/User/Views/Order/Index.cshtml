@@ -1,0 +1,218 @@
+﻿@model List<Ecom.Models.DTOs.OrderDTO>
+
+@{
+    ViewData["Title"] = "My Orders";
+    ViewData["UseHomeHeader"] = true;
+}
+
+<div class="container py-5" style="max-width: 1200px;">
+
+    <!-- Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+            <h1 class="fw-bold mb-2">My Orders</h1>
+
+        @if(Model.Any())
+        {
+			<a asp-area=""
+                asp-controller="Home"
+			   asp-action="Index"
+			   class="btn btn-outline-dark">
+				Continue Shopping
+			</a>
+        }
+
+    </div>
+
+    <!-- Notifications -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <!-- Empty state -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+
+                <div class="mb-3">
+                    <i class="bi bi-bag-x"
+                       style="font-size: 3rem;"></i>
+                </div>
+
+                <h4 class="fw-bold">No orders yet</h4>
+
+                <p class="text-muted mb-4">
+                    You haven't placed any orders.
+                    Start shopping to see your orders here.
+                </p>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-dark px-4">
+                    Start Shopping
+                </a>
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Order summary -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <p class="text-muted mb-1">Total Orders</p>
+                        <h3 class="fw-bold mb-0">
+                            @Model.Count
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <p class="text-muted mb-1">Pending Orders</p>
+                        <h3 class="fw-bold mb-0 text-warning">
+                            @Model.Count(x =>
+                                x.OrderStatus == OrderStatus.Pending)
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <p class="text-muted mb-1">Delivered Orders</p>
+                        <h3 class="fw-bold mb-0 text-success">
+                            @Model.Count(x =>
+                                x.OrderStatus == OrderStatus.Delivered)
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Order list -->
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold mb-0">Order History</h5>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Order ID</th>
+                            <th>Order Date</th>
+                            <th>Products</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                            <th class="text-end pe-4">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var order in Model.OrderByDescending(x => x.OrderDate))
+                        {
+                            <tr>
+
+                                <td class="ps-4">
+                                    <strong>#@order.Id</strong>
+                                </td>
+
+                                <td>
+                                    @order.OrderDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                                </td>
+
+                                <td>
+                                    @order.OrderDetails.Sum(x => x.Quantity)
+                                    item(s)
+                                </td>
+
+                                <td class="fw-semibold">
+                                    @order.TotalAmount.ToString("N2")
+                                </td>
+
+                                <td>
+                                    @switch (order.OrderStatus)
+                                    {
+                                        case OrderStatus.Pending:
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+                                            break;
+
+                                        case OrderStatus.Confirmed:
+                                            <span class="badge bg-info text-dark">
+                                                Confirmed
+                                            </span>
+                                            break;
+
+                                        case OrderStatus.Shipping:
+                                            <span class="badge bg-primary">
+                                                Shipping
+                                            </span>
+                                            break;
+
+                                        case OrderStatus.Delivered:
+                                            <span class="badge bg-success">
+                                                Delivered
+                                            </span>
+                                            break;
+
+                                        case OrderStatus.Cancelled:
+                                            <span class="badge bg-danger">
+                                                Cancelled
+                                            </span>
+                                            break;
+                                    }
+                                </td>
+
+                                <td class="text-end pe-4">
+
+                                    <a asp-controller="Order"
+                                       asp-action="Details"
+                                       asp-route-id="@order.Id"
+                                       class="btn btn-sm btn-outline-dark">
+                                        View Details
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+    }
+
+</div>
