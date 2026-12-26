@@ -399,3 +399,30 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+\
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build
+bin/
+obj/
+
+# Local configuration
+appsettings.Local.json
+appsettings.json
+
+.env
+.env.*
+
+# Local databases
+*.mdf
+*.ldf
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
